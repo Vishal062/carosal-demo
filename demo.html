@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+  
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.4.2/css/swiper.min.css">
+ 
+  <style>
+    .carousel-wrapper {
+        margin: auto;
+  max-width: 1000px;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+ 
+.carousel-3D-swiper-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  color: #000;
+  margin: auto;
+  padding: 0;
+  max-width: 850px;
+  overflow: hidden;
+  min-height: 340px;
+}
+ 
+.carousel-3D-swiper-section .swiper,
+.carousel-3D-swiper-section .swiper-container-3d {
+  perspective: 372.9px;
+  -webkit-perspective: 372.9px;
+  transform-style: preserve-3d;
+}
+ 
+.carousel-3D-swiper .swiper-slide {
+  position: relative;
+  transition: transform 0.3s ease;
+}
+ 
+/* Base Wrapper constraint */
+.carousel-3D-swiper .image-wrapper {
+  overflow: hidden;
+  border-radius: 40px;
+  /* Highly rounded corners like the image */
+  position: relative;
+}
+ 
+/* Video Relative Container */
+.video-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+ 
+.carousel-3D-swiper .image-wrapper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top, rgba(12, 35, 64, 0.9) 0%, rgba(12, 35, 64, 0.4) 40%, rgba(12, 35, 64, 0.2) 100%);
+  z-index: 1;
+  transition: background 0.3s ease;
+}
+.carousel-3D-swiper .swiper-slide:not(.swiper-slide-active) .video-overlay {
+  background: rgba(12, 35, 64, 0.75);
+}
+.play-button {
+  position: absolute;
+  z-index: 2;
+  width: 65px;
+  height: auto;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+ 
+.play-button svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0px 4px 10px rgba(0, 0, 0, 0.3));
+}
+ 
+.carousel-3D-swiper .swiper-slide-active .play-button {
+  width: 85px;
+}
+ 
+.carousel-3D-swiper .swiper-slide:not(.swiper-slide-active) .play-button {
+  width: 50px;
+  opacity: 0.8;
+}
+ 
+.play-button:hover {
+  transform: scale(1.1);
+}
+ 
+.slide-title {
+  position: absolute;
+  bottom: 20px;
+  left: 5%;
+  right: 5%;
+  z-index: 2;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-align: center;
+  margin: 0;
+  line-height: 1.3;
+  font-size: 1.1rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+.carousel-3D-swiper .swiper-slide-active .slide-title {
+  font-size: 1.4rem;
+}
+ 
+.carousel-3D-swiper .swiper-slide:not(.swiper-slide-active) .slide-title {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+.swiper-button-prev,
+.swiper-button-next {
+  width: 48px;
+  height: 48px;
+  background: #fff;
+  border: 2px solid #1d4ed8;
+  border-radius: 50%;
+  color: #1d4ed8;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+ 
+.swiper-button-prev::after,
+.swiper-button-next::after {
+  font-size: 18px;
+  font-weight: bold;
+}
+ 
+.carousel-3D-swiper .swiper-slide-active .play-button {
+  width: 85px;
+}
+ 
+.carousel-3D-swiper .swiper-slide:not(.swiper-slide-active) .play-button {
+  width: 50px;
+  opacity: 0.8;
+}
+ 
+.play-button:hover {
+  transform: scale(1.1);
+}
+.slide-title {
+  position: absolute;
+  bottom: 20px;
+  left: 5%;
+  right: 5%;
+  z-index: 2;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-align: center;
+  margin: 0;
+  line-height: 1.3;
+  font-size: 1.1rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+.carousel-3D-swiper .swiper-slide-active .slide-title {
+  font-size: 1.4rem;
+}
+ 
+.carousel-3D-swiper .swiper-slide:not(.swiper-slide-active) .slide-title {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+.swiper-button-prev {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  z-index: 30;
+ 
+  width: 40px;
+  height: 40px;
+ 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+ 
+  border-radius: 9999px;
+  border: 1px solid #005DAC;
+  background: linear-gradient(140.48deg, #F0F7FF 15.73%, #D6E8FD 86.57%);
+  box-shadow: 0 4px 16px rgba(64, 64, 64, 0.08);
+ 
+  cursor: pointer;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  
+}
+.swiper-button-next {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  z-index: 30;
+ 
+  width: 40px;
+  height: 40px;
+ 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+ 
+  border-radius: 9999px;
+  border: 1px solid #005DAC;
+  background: linear-gradient(140.48deg, #F0F7FF 15.73%, #D6E8FD 86.57%);
+  box-shadow: 0 4px 16px rgba(64, 64, 64, 0.08);
+ 
+  cursor: pointer;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+ 
+  </style>
+</head>
+ 
+<body>
+  <section class="my-10">
+	<div class="carousel-wrapper">
+	<section class="carousel-3D-swiper-section">
+		<div class="carousel-outer-container">
+			<div class="carousel-3D-swiper swiper-container-coverflow swiper-container-3d swiper-container-horizontal" style="cursor: grab;">
+				<div class="swiper-wrapper" style="max-width: 1200px; transition-duration: 0ms; transform: translate3d(-2000px, 0px, 0px); perspective-origin: 2600px 50%;"><div class="swiper-slide swiper-slide-duplicate swiper-slide-duplicate-prev" data-swiper-slide-index="2" style="width: 400px; transition-duration: 0ms; transform: translate3d(0px, 0px, -1512px) rotateX(0deg) rotateY(0deg); z-index: -7;">
+						<div class="image-wrapper aspect-video">
+							<div class="video-container"> <img class="aspect-video" src="./guide-desk-image-1.png" alt="">
+								<div class="video-overlay"></div>
+								<div class="play-button"> <svg viewBox="0 0 68 48">
+										<path class="play-btn-bg" d="M66.52,7.74c-0.78-2.93-3.09-5.24-6.02-6.02C55.22,0.13,34,0.13,34,0.13s-21.22,0-26.5,1.59C4.57,2.5,2.26,4.81,1.48,7.74C0,13.01,0,24,0,24s0,10.99,1.48,16.26c0.78,2.93,3.09,5.24,6.02,6.02C12.78,47.87,34,47.87,34,47.87s21.22,0,26.5-1.59c2.93-0.78,5.24-3.09,6.02-6.02C68,34.99,68,24,68,24S68,13.01,66.52,7.74z" fill="#f00"></path>
+										<polygon points="27,34 45,24 27,14" fill="#fff"></polygon>
+									</svg> </div>
+								<h4 class="slide-title">How much should be your life cover?</h4>
+							</div>
+						</div>
+					</div><div class="swiper-slide swiper-slide-duplicate swiper-slide-duplicate-active" data-swiper-slide-index="3" style="width: 400px; transition-duration: 0ms; transform: translate3d(0px, 0px, -1260px) rotateX(0deg) rotateY(0deg); z-index: -6;">
+						<div class="image-wrapper aspect-video">
+							<div class="video-container"> <img class="aspect-video" src="./guide-desk-image-2.png" alt="">
+								<div class="video-overlay"></div>
+								<div class="play-button"> <svg viewBox="0 0 68 48">
+										<path class="play-btn-bg" d="M66.52,7.74c-0.78-2.93-3.09-5.24-6.02-6.02C55.22,0.13,34,0.13,34,0.13s-21.22,0-26.5,1.59C4.57,2.5,2.26,4.81,1.48,7.74C0,13.01,0,24,0,24s0,10.99,1.48,16.26c0.78,2.93,3.09,5.24,6.02,6.02C12.78,47.87,34,47.87,34,47.87s21.22,0,26.5-1.59c2.93-0.78,5.24-3.09,6.02-6.02C68,34.99,68,24,68,24S68,13.01,66.52,7.74z" fill="#f00"></path>
+										<polygon points="27,34 45,24 27,14" fill="#fff"></polygon>
+									</svg> </div>
+								<h4 class="slide-title">How much should be your life cover? image3</h4>
+							</div>
+						</div>
+					</div><div class="swiper-slide swiper-slide-duplicate swiper-slide-duplicate-next" data-swiper-slide-index="4" style="width: 400px; transition-duration: 0ms; transform: translate3d(0px, 0px, -1008px) rotateX(0deg) rotateY(0deg); z-index: -5;">
+						<div class="image-wrapper aspect-video">
+							<div class="video-container"> <img class="aspect-video" src="./guide-desk-image-3.png" alt="">
+								<div class="video-overlay"></div>
+								<div class="play-button"> <svg viewBox="0 0 68 48">
+										<path class="play-btn-bg" d="M66.52,7.74c-0.78-2.93-3.09-5.24-6.02-6.02C55.22,0.13,34,0.13,34,0.13s-21.22,0-26.5,1.59C4.57,2.5,2.26,4.81,1.48,7.74C0,13.01,0,24,0,24s0,10.99,1.48,16.26c0.78,2.93,3.09,5.24,6.02,6.02C12.78,47.87,34,47.87,34,47.87s21.22,0,26.5-1.59c2.93-0.78,5.24-3.09,6.02-6.02C68,34.99,68,24,68,24S68,13.01,66.52,7.74z" fill="#f00"></path>
+										<polygon points="27,34 45,24 27,14" fill="#fff"></polygon>
+									</svg> </div>
+								<h4 class="slide-title">How much should be your life cover?</h4>
+							</div>
+						</div>
+					</div>
+					<div class="swiper-slide" data-swiper-slide-index="0" style="width: 400px; transition-duration: 0ms; transform: translate3d(0px, 0px, -756px) rotateX(0deg) rotateY(0deg); z-index: -3;">
+						<div class="image-wrapper aspect-video">
+							<div class="video-container"> <img class="aspect-video" src="./guide-desk-image-4.png" alt="">
+								<div class="video-overlay"></div>
+								<div class="play-button"> <svg viewBox="0 0 68 48" y="0" x="0" version="1.1" xml:space="preserve">
+										<path class="play-btn-bg" d="M66.52,7.74c-0.78-2.93-3.09-5.24-6.02-6.02C55.22,0.13,34,0.13,34,0.13s-21.22,0-26.5,1.59C4.57,2.5,2.26,4.81,1.48,7.74C0,13.01,0,24,0,24s0,10.99,1.48,16.26c0.78,2.93,3.09,5.24,6.02,6.02C12.78,47.87,34,47.87,34,47.87s21.22,0,26.5-1.59c2.93-0.78,5.24-3.09,6.02-6.02C68,34.99,68,24,68,24S68,13.01,66.52,7.74z" fill="#f00"></path>
+										<polygon points="27,34 45,24 27,14" fill="#fff"></polygon>
+									</svg> </div>
+								<h4 class="slide-title">How much should be your life cover?</h4>
+							</div>
+						</div>
+					</div>
+					<div class="swiper-slide" data-swiper-slide-index="1" style="width: 400px; transition-duration: 0ms; transform: translate3d(0px, 0px, -504px) rotateX(0deg) rotateY(0deg); z-index: -2;">
+						<div class="image-wrapper aspect-video">
+							<div class="video-container"> <img class="aspect-video" src="./guide-desk-image-5.png" alt="">
+								<div class="video-overlay"></div>
+								<div class="play-button"> <svg viewBox="0 0 68 48">
+										<path class="play-btn-bg" d="M66.52,7.74c-0.78-2.93-3.09-5.24-6.02-6.02C55.22,0.13,34,0.13,34,0.13s-21.22,0-26.5,1.59C4.57,2.5,2.26,4.81,1.48,7.74C0,13.01,0,24,0,24s0,10.99,1.48,16.26c0.78,2.93,3.09,5.24,6.02,6.02C12.78,47.87,34,47.87,34,47.87s21.22,0,26.5-1.59c2.93-0.78,5.24-3.09,6.02-6.02C68,34.99,68,24,68,24S68,13.01,66.52,7.74z" fill="#f00"></path>
+										<polygon points="27,34 45,24 27,14" fill="#fff"></polygon>
+									</svg> </div>
+								<h4 class="slide-title">How much should be your life cover?</h4>
+							</div>
+						</div>
+					</div>
+					<div class="swiper-slide swiper-slide-prev" data-swiper-slide-index="2" style="width: 400px; transition-duration: 0ms; transform: translate3d(0px, 0px, -252px) rotateX(0deg) rotateY(0deg); z-index: 0;">
+						<div class="image-wrapper aspect-video">
+							<div class="video-container"> <img class="aspect-video" src="https://images.pexels.com/photos/445109/pexels-photo-445109.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=800&amp;w=450" alt="">
+								<div class="video-overlay"></div>
+								<div class="play-button"> <svg viewBox="0 0 68 48">
+										<path class="play-btn-bg" d="M66.52,7.74c-0.78-2.93-3.09-5.24-6.02-6.02C55.22,0.13,34,0.13,34,0.13s-21.22,0-26.5,1.59C4.57,2.5,2.26,4.81,1.48,7.74C0,13.01,0,24,0,24s0,10.99,1.48,16.26c0.78,2.93,3.09,5.24,6.02,6.02C12.78,47.87,34,47.87,34,47.87s21.22,0,26.5-1.59c2.93-0.78,5.24-3.09,6.02-6.02C68,34.99,68,24,68,24S68,13.01,66.52,7.74z" fill="#f00"></path>
+										<polygon points="27,34 45,24 27,14" fill="#fff"></polygon>
+									</svg> </div>
+								<h4 class="slide-title">How much should be your life cover?</h4>
+							</div>
+						</div>
+					</div>
+					<div class="swiper-slide swiper-slide-active" data-swiper-slide-index="3" style="width: 400px; transition-duration: 0ms; transform: translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg); z-index: 1;">
+						<div class="image-wrapper aspect-video">
+							<div class="video-container"> <img class="aspect-video" src="https://images.pexels.com/photos/8422523/pexels-photo-8422523.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=800&amp;w=450" alt="">
+								<div class="video-overlay"></div>
+								<div class="play-button"> <svg viewBox="0 0 68 48">
+										<path class="play-btn-bg" d="M66.52,7.74c-0.78-2.93-3.09-5.24-6.02-6.02C55.22,0.13,34,0.13,34,0.13s-21.22,0-26.5,1.59C4.57,2.5,2.26,4.81,1.48,7.74C0,13.01,0,24,0,24s0,10.99,1.48,16.26c0.78,2.93,3.09,5.24,6.02,6.02C12.78,47.87,34,47.87,34,47.87s21.22,0,26.5-1.59c2.93-0.78,5.24-3.09,6.02-6.02C68,34.99,68,24,68,24S68,13.01,66.52,7.74z" fill="#f00"></path>
+										<polygon points="27,34 45,24 27,14" fill="#fff"></polygon>
+									</svg> </div>
+								<h4 class="slide-title">How much should be your life cover? image3</h4>
+							</div>
+						</div>
+					</div>
+					<div class="swiper-slide swiper-slide-next" data-swiper-slide-index="4" style="width: 400px; transition-duration: 0ms; transform: translate3d(0px, 0px, -252px) rotateX(0deg) rotateY(0deg); z-index: 0;">
+						<div class="image-wrapper aspect-video">
+							<div class="video-container"> <img class="aspect-video" src="https://images.pexels.com/photos/39866/entrepreneur-startup-start-up-man-39866.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=800&amp;w=450" alt="">
+								<div class="video-overlay"></div>
+								<div class="play-button"> <svg viewBox="0 0 68 48">
+										<path class="play-btn-bg" d="M66.52,7.74c-0.78-2.93-3.09-5.24-6.02-6.02C55.22,0.13,34,0.13,34,0.13s-21.22,0-26.5,1.59C4.57,2.5,2.26,4.81,1.48,7.74C0,13.01,0,24,0,24s0,10.99,1.48,16.26c0.78,2.93,3.09,5.24,6.02,6.02C12.78,47.87,34,47.87,34,47.87s21.22,0,26.5-1.59c2.93-0.78,5.24-3.09,6.02-6.02C68,34.99,68,24,68,24S68,13.01,66.52,7.74z" fill="#f00"></path>
+										<polygon points="27,34 45,24 27,14" fill="#fff"></polygon>
+									</svg> </div>
+								<h4 class="slide-title">How much should be your life cover?</h4>
+							</div>
+						</div>
+					</div>
+				<div class="swiper-slide swiper-slide-duplicate" data-swiper-slide-index="0" style="width: 400px; transition-duration: 0ms; transform: translate3d(0px, 0px, -504px) rotateX(0deg) rotateY(0deg); z-index: -2;">
+						<div class="image-wrapper aspect-video">
+							<div class="video-container"> <img class="aspect-video" src="https://images.pexels.com/photos/708440/pexels-photo-708440.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=800&amp;w=450" alt="">
+								<div class="video-overlay"></div>
+								<div class="play-button"> <svg viewBox="0 0 68 48" y="0" x="0" version="1.1" xml:space="preserve">
+										<path class="play-btn-bg" d="M66.52,7.74c-0.78-2.93-3.09-5.24-6.02-6.02C55.22,0.13,34,0.13,34,0.13s-21.22,0-26.5,1.59C4.57,2.5,2.26,4.81,1.48,7.74C0,13.01,0,24,0,24s0,10.99,1.48,16.26c0.78,2.93,3.09,5.24,6.02,6.02C12.78,47.87,34,47.87,34,47.87s21.22,0,26.5-1.59c2.93-0.78,5.24-3.09,6.02-6.02C68,34.99,68,24,68,24S68,13.01,66.52,7.74z" fill="#f00"></path>
+										<polygon points="27,34 45,24 27,14" fill="#fff"></polygon>
+									</svg> </div>
+								<h4 class="slide-title">How much should be your life cover?</h4>
+							</div>
+						</div>
+					</div><div class="swiper-slide swiper-slide-duplicate" data-swiper-slide-index="1" style="width: 400px; transition-duration: 0ms; transform: translate3d(0px, 0px, -756px) rotateX(0deg) rotateY(0deg); z-index: -3;">
+						<div class="image-wrapper aspect-video">
+							<div class="video-container"> <img class="aspect-video" src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=800&amp;w=450" alt="">
+								<div class="video-overlay"></div>
+								<div class="play-button"> <svg viewBox="0 0 68 48">
+										<path class="play-btn-bg" d="M66.52,7.74c-0.78-2.93-3.09-5.24-6.02-6.02C55.22,0.13,34,0.13,34,0.13s-21.22,0-26.5,1.59C4.57,2.5,2.26,4.81,1.48,7.74C0,13.01,0,24,0,24s0,10.99,1.48,16.26c0.78,2.93,3.09,5.24,6.02,6.02C12.78,47.87,34,47.87,34,47.87s21.22,0,26.5-1.59c2.93-0.78,5.24-3.09,6.02-6.02C68,34.99,68,24,68,24S68,13.01,66.52,7.74z" fill="#f00"></path>
+										<polygon points="27,34 45,24 27,14" fill="#fff"></polygon>
+									</svg> </div>
+								<h4 class="slide-title">How much should be your life cover?</h4>
+							</div>
+						</div>
+					</div><div class="swiper-slide swiper-slide-duplicate swiper-slide-duplicate-prev" data-swiper-slide-index="2" style="width: 400px; transition-duration: 0ms; transform: translate3d(0px, 0px, -1008px) rotateX(0deg) rotateY(0deg); z-index: -5;">
+						<div class="image-wrapper aspect-video">
+							<div class="video-container"> <img class="aspect-video" src="https://images.pexels.com/photos/445109/pexels-photo-445109.jpeg?auto=compress&amp;cs=tinysrgb&amp;dpr=2&amp;h=800&amp;w=450" alt="">
+								<div class="video-overlay"></div>
+								<div class="play-button"> <svg viewBox="0 0 68 48">
+										<path class="play-btn-bg" d="M66.52,7.74c-0.78-2.93-3.09-5.24-6.02-6.02C55.22,0.13,34,0.13,34,0.13s-21.22,0-26.5,1.59C4.57,2.5,2.26,4.81,1.48,7.74C0,13.01,0,24,0,24s0,10.99,1.48,16.26c0.78,2.93,3.09,5.24,6.02,6.02C12.78,47.87,34,47.87,34,47.87s21.22,0,26.5-1.59c2.93-0.78,5.24-3.09,6.02-6.02C68,34.99,68,24,68,24S68,13.01,66.52,7.74z" fill="#f00"></path>
+										<polygon points="27,34 45,24 27,14" fill="#fff"></polygon>
+									</svg> </div>
+								<h4 class="slide-title">How much should be your life cover?</h4>
+							</div>
+						</div>
+					</div></div>
+			<span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span></div>
+			<div class="swiper-button-prev" tabindex="0" role="button" aria-label="Previous slide">❮</div>
+			<div class="swiper-button-next" tabindex="0" role="button" aria-label="Next slide">❯</div>
+		</div>
+	</section>
+	</div>
+</section>
+  
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.4.2/js/swiper.min.js"></script>
+ 
+<script>
+    const carousel3Dswiper = new Swiper(".carousel-3D-swiper", {
+  loop: true,
+  centeredSlides: true,
+  grabCursor: true,
+  slidesPerView: 3,
+  spaceBetween: 0,
+  effect: "coverflow",
+ 
+  coverflowEffect: {
+    rotate: 0,
+    stretch: 0,
+    depth: 180,
+    modifier: 1.4,
+    scale: 0.85,
+    slideShadows: false,
+  },
+ 
+  navigation: {
+    nextEl: ".swiper-button-next",
+    prevEl: ".swiper-button-prev",
+  },
+ 
+  pagination: {
+    el: ".swiper-pagination",
+    clickable: true,
+  },
+ 
+  breakpoints: {
+    0: {
+      slidesPerView: 2,
+    },
+    768: {
+      slidesPerView: 3,
+    },
+  },
+});
+</script>
+</body></html>
