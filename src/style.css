@@ -1,6 +1,12 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+.carousel-wrapper {
+  margin: auto;
+  max-width: 1000px;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
 
 .carousel-3D-swiper-section {
   display: flex;
@@ -10,9 +16,24 @@
   color: #000;
   margin: auto;
   padding: 0;
-  max-width: 770px;
+  max-width: 850px;
   overflow: hidden;
   min-height: 340px;
+}
+
+/* Swiper container is wider than the clipping section so the centered
+   active slide reads at full size (1200 / 3 = 400px) while the receding
+   side slides are clipped symmetrically at the section edges. */
+.carousel-3D-swiper {
+  width: 1200px;
+  max-width: none;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .carousel-3D-swiper {
+    width: 100%;
+  }
 }
 
 .carousel-3D-swiper-section .swiper,
