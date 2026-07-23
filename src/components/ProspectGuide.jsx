@@ -174,17 +174,17 @@ const ProspectGuide = () => {
     <section className="space-y-4">
       {/* Header */}
       <div className="relative">
-        <div className="after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[1px] after:bg-[linear-gradient(90deg,rgb(123_198_254/32%)_24%,rgb(183_204_219/70%)_50%,rgb(123_198_254/35%)_25%)]">
+        <div className="after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-px after:bg-[linear-gradient(90deg,rgb(123_198_254/32%)_24%,rgb(183_204_219/70%)_50%,rgb(123_198_254/35%)_25%)]">
           <div className="flex items-center justify-between mb-3 pb-3">
-            <h3 className="text-[16px] font-medium text-[#1E2938]">
+            <h3 className="text-[16px] font-medium text-white">
               Your Insurance Guide
             </h3>
  
-            <div className="flex items-center bg-white border border-[#E5E7EB] rounded-full">
+            <div className="flex items-center bg-slate-800/50 backdrop-blur-sm border border-slate-600/50 rounded-full">
               <button
                 onClick={() => setActiveTab("videos")}
                 className={`px-4 py-1 rounded-full text-xs font-semibold transition-all ${
-                  activeTab === "videos" ? "bg-[#005DAC] text-white" : "text-[#5B6B7C]"
+                  activeTab === "videos" ? "bg-[#005DAC] text-white shadow-lg" : "text-slate-300 hover:text-white"
                 }`}
               >
                 Videos
@@ -193,7 +193,7 @@ const ProspectGuide = () => {
               <button
                 onClick={() => setActiveTab("articles")}
                 className={`px-4 py-1 rounded-full text-xs font-semibold transition-all ${
-                  activeTab === "articles" ? "bg-[#005DAC] text-white" : "text-[#5B6B7C]"
+                  activeTab === "articles" ? "bg-[#005DAC] text-white shadow-lg" : "text-slate-300 hover:text-white"
                 }`}
               >
                 Articles
@@ -207,19 +207,19 @@ const ProspectGuide = () => {
       <div className="carousel-wrapper">
           {/* Left Arrow */}
           <button
-            className="guide-prev absolute left-0 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-[linear-gradient(140.48deg,#F0F7FF_15.73%,#D6E8FD_86.57%)] border border-[#005DAC] shadow-[0px_4px_16px_rgba(64,64,64,0.08)] flex items-center justify-center transition  disabled:opacity-50"
+            className="guide-prev absolute left-0 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-gradient-to-br from-slate-700/80 to-slate-800/80 backdrop-blur-sm border border-slate-600/50 shadow-[0px_8px_24px_rgba(0,0,0,0.3)] flex items-center justify-center transition-all hover:from-slate-600/90 hover:to-slate-700/90 hover:border-slate-500/60 hover:shadow-[0px_12px_32px_rgba(0,0,0,0.4)] disabled:opacity-50"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="scale-x-[-1]">
-              <path fillRule="evenodd" clipRule="evenodd" d="M8.46967 5.46967C8.17678 5.76256 8.17678 6.23744 8.46967 6.53033L13.9393 12L8.46967 17.4697C8.17678 17.7626 8.17678 18.2374 8.46967 18.5303C8.76256 18.8232 9.23744 18.8232 9.53033 18.5303L15.5303 12.5303C15.8232 12.2374 15.8232 11.7626 15.5303 11.4697L9.53033 5.46967C9.23744 5.17678 8.76256 5.17678 8.46967 5.46967Z" fill="#005DAC" />
+              <path fillRule="evenodd" clipRule="evenodd" d="M8.46967 5.46967C8.17678 5.76256 8.17678 6.23744 8.46967 6.53033L13.9393 12L8.46967 17.4697C8.17678 17.7626 8.17678 18.2374 8.46967 18.5303C8.76256 18.8232 9.23744 18.8232 9.53033 18.5303L15.5303 12.5303C15.8232 12.2374 15.8232 11.7626 15.5303 11.4697L9.53033 5.46967C9.23744 5.17678 8.76256 5.17678 8.46967 5.46967Z" fill="#ffffff" />
             </svg>
           </button>
 
           {/* Right Arrow */}
           <button
-            className="guide-next absolute right-0 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-[linear-gradient(140.48deg,#F0F7FF_15.73%,#D6E8FD_86.57%)] border border-[#005DAC] shadow-[0px_4px_16px_rgba(64,64,64,0.08)] flex items-center justify-center transition  disabled:opacity-50"
+            className="guide-next absolute right-0 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-gradient-to-br from-slate-700/80 to-slate-800/80 backdrop-blur-sm border border-slate-600/50 shadow-[0px_8px_24px_rgba(0,0,0,0.3)] flex items-center justify-center transition-all hover:from-slate-600/90 hover:to-slate-700/90 hover:border-slate-500/60 hover:shadow-[0px_12px_32px_rgba(0,0,0,0.4)] disabled:opacity-50"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <path fillRule="evenodd" clipRule="evenodd" d="M8.46967 5.46967C8.17678 5.76256 8.17678 6.23744 8.46967 6.53033L13.9393 12L8.46967 17.4697C8.17678 17.7626 8.17678 18.2374 8.46967 18.5303C8.76256 18.8232 9.23744 18.8232 9.53033 18.5303L15.5303 12.5303C15.8232 12.2374 15.8232 11.7626 15.5303 11.4697L9.53033 5.46967C9.23744 5.17678 8.76256 5.17678 8.46967 5.46967Z" fill="#005DAC" />
+              <path fillRule="evenodd" clipRule="evenodd" d="M8.46967 5.46967C8.17678 5.76256 8.17678 6.23744 8.46967 6.53033L13.9393 12L8.46967 17.4697C8.17678 17.7626 8.17678 18.2374 8.46967 18.5303C8.76256 18.8232 9.23744 18.8232 9.53033 18.5303L15.5303 12.5303C15.8232 12.2374 15.8232 11.7626 15.5303 11.4697L9.53033 5.46967C9.23744 5.17678 8.76256 5.17678 8.46967 5.46967Z" fill="#ffffff" />
             </svg>
           </button>
 
@@ -231,26 +231,54 @@ const ProspectGuide = () => {
               loop={true}
               grabCursor={true}
               slidesPerView={3}
-              spaceBetween={0}
+              spaceBetween={-50}
               watchSlidesProgress={true}
               navigation={{
                 prevEl: ".guide-prev",
                 nextEl: ".guide-next",
               }}
               coverflowEffect={{
-                rotate: 0,
+                rotate: 15,
                 stretch: 0,
-                depth: 180,
-                modifier: 1.4,
-                // Swiper 14 applies coverflow `scale` more aggressively than the
-                // demo's Swiper 4 (where scale 0.85 rendered near-full-size peeks).
-                // scale 1.0 here reproduces the demo's 2-stacked-cards-per-side look.
-                scale: 1.0,
-                slideShadows: false,
+                depth: 200,
+                modifier: 1.5,
+                scale: 0.85,
+                slideShadows: true,
               }}
               breakpoints={{
-                0: { slidesPerView: 2 },
-                768: { slidesPerView: 3 }
+                0: { 
+                  slidesPerView: 1.5,
+                  spaceBetween: -30,
+                  coverflowEffect: {
+                    rotate: 12,
+                    depth: 150,
+                    modifier: 1.2,
+                    scale: 0.9,
+                    slideShadows: true,
+                  }
+                },
+                640: { 
+                  slidesPerView: 2.2,
+                  spaceBetween: -40,
+                  coverflowEffect: {
+                    rotate: 14,
+                    depth: 180,
+                    modifier: 1.3,
+                    scale: 0.87,
+                    slideShadows: true,
+                  }
+                },
+                768: { 
+                  slidesPerView: 3,
+                  spaceBetween: -50,
+                  coverflowEffect: {
+                    rotate: 15,
+                    depth: 200,
+                    modifier: 1.5,
+                    scale: 0.85,
+                    slideShadows: true,
+                  }
+                }
               }}
               className="carousel-3D-swiper"
             >

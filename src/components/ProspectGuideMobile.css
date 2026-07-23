@@ -1,0 +1,268 @@
+/* Mobile Guide Styles - Dark Theme Version */
+.mobile-guide-section {
+  width: 100%;
+  padding: 16px 0;
+  background: transparent;
+}
+
+.mobile-guide-header {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.mobile-guide-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(123, 198, 254, 0.32) 24%, rgba(183, 204, 219, 0.7) 50%, rgba(123, 198, 254, 0.35) 75%);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+}
+
+.guide-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: #ffffff;
+  margin: 0;
+}
+
+.tab-switcher {
+  display: flex;
+  align-items: center;
+  background: rgba(51, 65, 85, 0.5);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(100, 116, 139, 0.5);
+  border-radius: 9999px;
+  padding: 2px;
+}
+
+.tab-button {
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  background: transparent;
+  color: rgba(203, 213, 225, 0.8);
+}
+
+.tab-button:hover {
+  color: #ffffff;
+}
+
+.tab-button.active {
+  background: #005DAC;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 93, 172, 0.3);
+}
+
+/* Mobile Carousel Container */
+.mobile-carousel-container {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Custom Carousel Styles */
+.custom-carousel {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  perspective: 1800px;
+  transform-style: preserve-3d;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  overflow: hidden;
+}
+
+.custom-carousel:active {
+  cursor: grabbing;
+}
+
+.custom-card {
+  position: absolute;
+  width: 260px;
+  height: 155px;
+  left: 50%;
+  top: 50%;
+  border-radius: 22px;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: all .65s ease;
+  box-shadow: 0 18px 35px rgba(0, 0, 0, .4);
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.custom-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.custom-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .18);
+  transition: .6s;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Center */
+.custom-card.active {
+  transform: translate(-50%, -50%) translateZ(120px) rotateY(0deg) scale(1.08);
+  z-index: 10;
+  filter: brightness(1);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, .5);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.custom-card.active::after {
+  background: rgba(0,0,0,.08);
+}
+
+/* First Left */
+.custom-card.left1 {
+  transform: translate(calc(-50% - 100px), -50%) translateZ(-10px) rotateY(12deg) skewY(-11deg) scale(.93);
+  z-index: 8;
+  filter: brightness(.85);
+}
+
+/* Second Left */
+.custom-card.left2 {
+  transform: translate(calc(-50% - 160px), -40%) translateZ(-50px) rotateY(24deg) skewY(-12deg) scale(.84);
+  z-index: 6;
+  filter: brightness(.65);
+}
+
+/* First Right */
+.custom-card.right1 {
+  transform: translate(calc(-50% + 100px), -50%) translateZ(-10px) rotateY(-12deg) skewY(10deg) scale(.93);
+  z-index: 8;
+  filter: brightness(.85);
+}
+
+/* Second Right */
+.custom-card.right2 {
+  transform: translate(calc(-50% + 160px), -40%) translateZ(-50px) rotateY(-17deg) skewY(12deg) scale(0.84);
+  z-index: 6;
+  filter: brightness(.65);
+}
+
+/* Hidden */
+.custom-card.hide {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.5);
+  z-index: 1;
+}
+
+/* Pagination */
+.custom-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.custom-pagination span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.5);
+  cursor: pointer;
+  transition: .35s;
+}
+.custom-pagination span.active {
+  width: 32px;
+  border-radius: 20px;
+  background: #005DAC;
+  box-shadow: 0 4px 12px rgba(0, 93, 172, 0.4);
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .custom-card {
+    width: 220px;
+    height: 135px;
+  }
+  .custom-card.left1 { transform: translate(calc(-50% - 80px), -50%) translateZ(-10px) rotateY(12deg) skewY(-11deg) scale(.93); }
+  .custom-card.left2 { transform: translate(calc(-50% - 130px), -40%) translateZ(-50px) rotateY(24deg) skewY(-12deg) scale(.84); }
+  .custom-card.right1 { transform: translate(calc(-50% + 80px), -50%) translateZ(-10px) rotateY(-12deg) skewY(10deg) scale(.93); }
+  .custom-card.right2 { transform: translate(calc(-50% + 130px), -40%) translateZ(-50px) rotateY(-17deg) skewY(12deg) scale(0.84); }
+}
+
+/* Overlays */
+.mobile-video-overlay,
+.mobile-article-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 1;
+  border-radius: 22px;
+}
+.mobile-video-overlay {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 50, 118, 0.4) 50%, rgba(0, 0, 0, 0.2) 100%);
+}
+.mobile-article-overlay {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 50, 118, 0.6) 50%, rgba(0, 0, 0, 0.3) 100%);
+}
+.mobile-article-overlay::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0; height: 35%;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.3) 100%);
+  border-radius: 22px;
+}
+
+/* Play Button */
+.mobile-play-button {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: 50px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+.mobile-play-button svg {
+  width: 100%; height: 100%;
+  filter: drop-shadow(0px 6px 16px rgba(0, 0, 0, 0.5));
+}
+
+.mobile-play-button:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* Title */
+.mobile-slide-title {
+  position: absolute;
+  bottom: 20px;
+  left: 5%;
+  right: 5%;
+  z-index: 2;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 700;
+  text-align: center;
+  margin: 0;
+  line-height: 1.2;
+  font-size: 14px;
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+}
+.mobile-slide-title-fr-article {
+  top: 20px;
+  bottom: auto;
+}
