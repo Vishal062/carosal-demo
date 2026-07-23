@@ -6,36 +6,169 @@ import { Navigation, EffectCoverflow } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/effect-coverflow";
-// import "./guide.css"
+import "./ProspectGuide.css";
  
 const guideDesk1 = "/images/guide-desk-image-1.png";
 const guideDesk2 = "/images/guide-desk-image-2.png";
 const guideDesk3 = "/images/guide-desk-image-3.png";
 const guideDesk4 = "/images/guide-desk-image-4.png";
 const guideDesk5 = "/images/guide-desk-image-5.png";
-const youtubeIcon = "/images/youtube-icon.png";
-// import ProspectGuideTitle from "./ProspectGuideTitle";
 
- 
+const guideDesk1Article = "/images/guide-desk-image-1-article.png"
+const guideDesk2Article = "/images/guide-desk-image-2-article.png"
+const guideDesk3Article = "/images/guide-desk-image-3-article.png"
+const guideDesk4Article = "/images/guide-desk-image-4-article.png"
+const guideDesk5Article = "/images/guide-desk-image-5-article.png"
+
 const guideVideos = [
-  { title: "How much should be your life cover?", duration: "3:45 Min", img: guideDesk1 },
-  { title: "How much should be your life cover?", duration: "2:30 Min", img: guideDesk2 },
-  { title: "How much should be your life cover?", duration: "4:15 Min", img: guideDesk3 },
-  { title: "How much should be your life cover?", duration: "3:10 Min", img: guideDesk4 },
-  { title: "How much should be your life cover?", duration: "5:00 Min", img: guideDesk5 },
-  { title: "How much should be your life cover?", duration: "3:45 Min", img: guideDesk1 },
-  { title: "How much should be your life cover?", duration: "2:30 Min", img: guideDesk2 },
-  { title: "How much should be your life cover?", duration: "4:15 Min", img: guideDesk3 },
-  { title: "How much should be your life cover?", duration: "3:10 Min", img: guideDesk4 },
-  { title: "How much should be your life cover?", duration: "5:00 Min", img: guideDesk5 },
+  { title: (
+      <>
+       How much should be your <br /> life cover?
+      </>
+    ), duration: "3:45 Min", img: guideDesk1 },
+  { title: (
+      <>
+       How much should be your <br /> life cover?
+      </>
+    ), duration: "2:30 Min", img: guideDesk2 },
+  { title: (
+      <>
+       How much should be your <br /> life cover?
+      </>
+    ), duration: "4:15 Min", img: guideDesk3 },
+  { title: (
+      <>
+       How much should be your <br /> life cover?
+      </>
+    ), duration: "3:10 Min", img: guideDesk4 },
+  { title: (
+      <>
+       How much should be your <br /> life cover?
+      </>
+    ), duration: "5:00 Min", img: guideDesk5 },
+  { title: (
+      <>
+       How much should be your <br /> life cover?
+      </>
+    ), duration: "3:45 Min", img: guideDesk1 },
+  { title: (
+      <>
+       How much should be your <br /> life cover?
+      </>
+    ), duration: "2:30 Min", img: guideDesk2 },
+  { title: (
+      <>
+       How much should be your <br /> life cover?
+      </>
+    ), duration: "4:15 Min", img: guideDesk3 },
+  { title: (
+      <>
+       How much should be your <br /> life cover?
+      </>
+    ), duration: "3:10 Min", img: guideDesk4 },
+  { title: (
+      <>
+       How much should be your <br /> life cover?
+      </>
+    ), duration: "5:00 Min", img: guideDesk5 },
 ];
  
-// const guideArticles: GuideItem[] = [
-//   { title: "Lorem Ipsum" },
-// ];
+const guideArticles = [
+  {
+    title: (
+      <>
+        Is Life Insurance Good For <br /> You?
+      </>
+    ),
+    duration: "5 Min Read",
+    img: guideDesk1Article,
+  },
+  {
+    title: (
+      <>
+        Is Life Insurance Good For <br /> You?
+      </>
+    ),
+    duration: "4 Min Read",
+    img: guideDesk2Article,
+  },
+  {
+    title: (
+      <>
+        Is Life Insurance Good For <br /> You?
+      </>
+    ),
+    duration: "6 Min Read",
+    img: guideDesk3Article,
+  },
+  {
+    title: (
+      <>
+        Is Life Insurance Good For <br /> You?
+      </>
+    ),
+    duration: "3 Min Read",
+    img: guideDesk4Article,
+  },
+  {
+    title: (
+      <>
+        Is Life Insurance Good For <br /> You?
+      </>
+    ),
+    duration: "5 Min Read",
+    img: guideDesk5Article,
+  },
+  {
+    title: (
+      <>
+        Is Life Insurance Good For <br /> You?
+      </>
+    ),
+    duration: "5 Min Read",
+    img: guideDesk1Article,
+  },
+  {
+    title: (
+      <>
+        Is Life Insurance Good For <br /> You?
+      </>
+    ),
+    duration: "4 Min Read",
+    img: guideDesk2Article,
+  },
+  {
+    title: (
+      <>
+        Is Life Insurance Good For <br /> You?
+      </>
+    ),
+    duration: "6 Min Read",
+    img: guideDesk3Article,
+  },
+  {
+    title: (
+      <>
+        Is Life Insurance Good For <br /> You?
+      </>
+    ),
+    duration: "3 Min Read",
+    img: guideDesk4Article,
+  },
+  {
+    title: (
+      <>
+        Is Life Insurance Good For <br /> You?
+      </>
+    ),
+    duration: "5 Min Read",
+    img: guideDesk5Article,
+  },
+];
  
 const ProspectGuide = () => {
   const [activeTab, setActiveTab] = useState("videos");
+  const currentData = activeTab === "videos" ? guideVideos : guideArticles;
  
   return (
     <section className="space-y-4">
@@ -71,11 +204,10 @@ const ProspectGuide = () => {
       </div>
  
       {/* Carousel */}
-      {activeTab === "videos" ? (
-        <div className="carousel-wrapper">
+      <div className="carousel-wrapper">
           {/* Left Arrow */}
           <button
-            className="guide-prev absolute left-0 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-[linear-gradient(140.48deg,#F0F7FF_15.73%,#D6E8FD_86.57%)] border border-[#005DAC] shadow-[0px_4px_16px_rgba(64,64,64,0.08)] flex items-center justify-center transition hover:scale-105 disabled:opacity-50"
+            className="guide-prev absolute left-0 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-[linear-gradient(140.48deg,#F0F7FF_15.73%,#D6E8FD_86.57%)] border border-[#005DAC] shadow-[0px_4px_16px_rgba(64,64,64,0.08)] flex items-center justify-center transition  disabled:opacity-50"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="scale-x-[-1]">
               <path fillRule="evenodd" clipRule="evenodd" d="M8.46967 5.46967C8.17678 5.76256 8.17678 6.23744 8.46967 6.53033L13.9393 12L8.46967 17.4697C8.17678 17.7626 8.17678 18.2374 8.46967 18.5303C8.76256 18.8232 9.23744 18.8232 9.53033 18.5303L15.5303 12.5303C15.8232 12.2374 15.8232 11.7626 15.5303 11.4697L9.53033 5.46967C9.23744 5.17678 8.76256 5.17678 8.46967 5.46967Z" fill="#005DAC" />
@@ -84,7 +216,7 @@ const ProspectGuide = () => {
 
           {/* Right Arrow */}
           <button
-            className="guide-next absolute right-0 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-[linear-gradient(140.48deg,#F0F7FF_15.73%,#D6E8FD_86.57%)] border border-[#005DAC] shadow-[0px_4px_16px_rgba(64,64,64,0.08)] flex items-center justify-center transition hover:scale-105 disabled:opacity-50"
+            className="guide-next absolute right-0 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-[linear-gradient(140.48deg,#F0F7FF_15.73%,#D6E8FD_86.57%)] border border-[#005DAC] shadow-[0px_4px_16px_rgba(64,64,64,0.08)] flex items-center justify-center transition  disabled:opacity-50"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
               <path fillRule="evenodd" clipRule="evenodd" d="M8.46967 5.46967C8.17678 5.76256 8.17678 6.23744 8.46967 6.53033L13.9393 12L8.46967 17.4697C8.17678 17.7626 8.17678 18.2374 8.46967 18.5303C8.76256 18.8232 9.23744 18.8232 9.53033 18.5303L15.5303 12.5303C15.8232 12.2374 15.8232 11.7626 15.5303 11.4697L9.53033 5.46967C9.23744 5.17678 8.76256 5.17678 8.46967 5.46967Z" fill="#005DAC" />
@@ -122,7 +254,7 @@ const ProspectGuide = () => {
               }}
               className="carousel-3D-swiper"
             >
-              {guideVideos.map((item, index) => (
+              {currentData.map((item, index) => (
                 <SwiperSlide key={index}>
                   <div className="image-wrapper aspect-video">
                     <div className="video-container">
@@ -131,14 +263,22 @@ const ProspectGuide = () => {
                         alt={item.title}
                         className="aspect-video"
                       />
-                      <div className="video-overlay"></div>
+                      <div
+                        className={
+                          activeTab === "videos"
+                            ? "video-overlay"
+                            : "article-overlay"
+                        }
+                      ></div>
                       <div className="play-button">
                         <svg viewBox="0 0 68 48">
                           <path className="play-btn-bg" d="M66.52,7.74c-0.78-2.93-3.09-5.24-6.02-6.02C55.22,0.13,34,0.13,34,0.13s-21.22,0-26.5,1.59C4.57,2.5,2.26,4.81,1.48,7.74C0,13.01,0,24,0,24s0,10.99,1.48,16.26c0.78,2.93,3.09,5.24,6.02,6.02C12.78,47.87,34,47.87,34,47.87s21.22,0,26.5-1.59c2.93-0.78,5.24-3.09,6.02-6.02C68,34.99,68,24,68,24S68,13.01,66.52,7.74z" fill="#f00"></path>
                           <polygon points="27,34 45,24 27,14" fill="#fff"></polygon>
                         </svg>
                       </div>
-                      <h4 className="slide-title">
+                      <h4
+                        className={`slide-title ${activeTab === "articles" ? "slide-title-fr-article" : ""}`}
+                      >
                         {item.title}
                       </h4>
                     </div>
@@ -147,12 +287,7 @@ const ProspectGuide = () => {
               ))}
             </Swiper>
           </section>
-        </div>
-      ) : (
-        <div className="h-[200px] flex items-center justify-center">
-       <div>Articles Coming Soon</div>
-        </div>
-      )}
+      </div>
     </section>
   );
 };

@@ -1,0 +1,178 @@
+
+.abc{
+.carousel-3D-swiper-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  color: #000;
+  margin: auto;
+  padding: 0;
+  max-width: 1000px;
+  overflow: hidden;
+ 
+}
+ 
+.carousel-3D-swiper-section .swiper,
+.carousel-3D-swiper-section .swiper-container-3d {
+  perspective: 372.9px;
+  -webkit-perspective: 372.9px;
+  transform-style: preserve-3d;
+  max-width: 900px;
+}
+ 
+.carousel-3D-swiper .swiper-slide {
+  position: relative;
+  transition: transform 0.3s ease;
+}
+ 
+@media (max-width: 768px) {
+  .carousel-3D-swiper .swiper-slide {
+    width: 280px !important;
+  }
+}
+ 
+@media (max-width: 768px) {
+  .carousel-3D-swiper .swiper-slide {
+    width: 280px !important;
+  }
+}
+ 
+.carousel-3D-swiper .image-wrapper {
+  overflow: hidden;
+  border-radius: 50px;
+  position: relative;
+  height: 191px;
+}
+ 
+.video-container {
+  position: relative;
+  width: 100%;
+  height: 191px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+ 
+.carousel-3D-swiper .image-wrapper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+ 
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top, rgb(12 49 54) 0%, rgb(0 50 118 / 34%) 40%, rgb(12 35 64 / 0%) 100%);
+  z-index: 1;
+  transition: background 0.3s ease;
+}
+ 
+.article-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom,
+      rgba(12, 49, 54, 1) 0%,
+      rgba(0, 50, 118, 0.55) 45%,
+      rgba(12, 35, 64, 0) 100%);
+  z-index: 1;
+  transition: background 0.3s ease;
+}
+ 
+.article-overlay::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 35%;
+  background: linear-gradient(180deg, rgba(23, 23, 23, 0.5) 0%, rgba(102, 102, 102, 0.2) 54%);
+ 
+}
+ 
+.carousel-3D-swiper .swiper-slide:not(.swiper-slide-active) .video-overlay {
+  background: linear-gradient(to top, rgb(12 49 54) 0%, rgb(0 50 118 / 52%) 44%, rgb(12 35 64 / 0%) 100%);
+ 
+}
+ 
+.carousel-3D-swiper .swiper-slide:not(.swiper-slide-active) .article-overlay {
+ 
+  background: linear-gradient(to bottom, rgba(12, 49, 54, 1) 0%, rgb(0 50 118 / 18%) 45%, rgba(12, 35, 64, 0) 100%)
+}
+ 
+.play-button {
+  position: absolute;
+  z-index: 2;
+  width: 65px;
+  height: auto;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+ 
+.play-button svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0px 4px 10px rgba(0, 0, 0, 0.3));
+}
+ 
+.carousel-3D-swiper .swiper-slide-active .play-button {
+  width: 59px;
+}
+ 
+.carousel-3D-swiper .swiper-slide:not(.swiper-slide-active) .play-button {
+  width: 42px;
+  opacity: 0.8;
+}
+ 
+.slide-title {
+  position: absolute;
+  bottom: 26px;
+  left: 5%;
+  right: 5%;
+  z-index: 2;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-align: center;
+  margin: 0;
+  line-height: 1.3;
+  font-size: 1.1rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+ 
+h4.slide-title.slide-title-fr-article {
+  top: 23px;
+}
+ 
+.carousel-3D-swiper .swiper-slide-active .slide-title {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.012em;
+  opacity: 1;
+}
+ 
+.carousel-3D-swiper .swiper-slide-prev .slide-title,
+.carousel-3D-swiper .swiper-slide-next .slide-title {
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: 0.012em;
+  opacity: 0.8;
+}
+ 
+.carousel-3D-swiper .swiper-slide:not(.swiper-slide-active):not(.swiper-slide-prev):not(.swiper-slide-next) .slide-title {
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: 0.012em;
+  opacity: 0.6;
+} 
+  
+}

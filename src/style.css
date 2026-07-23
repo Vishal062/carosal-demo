@@ -89,19 +89,51 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(to top, rgba(12, 35, 64, 0.9) 0%, rgba(12, 35, 64, 0.4) 40%, rgba(12, 35, 64, 0.2) 100%);
+  background: linear-gradient(to top, rgb(12 49 54) 0%, rgb(0 50 118 / 34%) 40%, rgb(12 35 64 / 0%) 100%);
   z-index: 1;
   transition: background 0.3s ease;
 }
 
-.carousel-3D-swiper .swiper-slide:not(.swiper-slide-active) .video-overlay {
-  background: rgba(12, 35, 64, 0.75);
+ 
+.article-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom,
+      rgba(12, 49, 54, 1) 0%,
+      rgba(0, 50, 118, 0.55) 45%,
+      rgba(12, 35, 64, 0) 100%);
+  z-index: 1;
+  transition: background 0.3s ease;
+}
+ 
+.article-overlay::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 35%;
+  background: linear-gradient(180deg, rgba(23, 23, 23, 0.5) 0%, rgba(102, 102, 102, 0.2) 54%);
+ 
 }
 
+.carousel-3D-swiper .swiper-slide:not(.swiper-slide-active) .video-overlay {
+  background: linear-gradient(to top, rgb(12 49 54) 0%, rgb(0 50 118 / 52%) 44%, rgb(12 35 64 / 0%) 100%);
+ 
+}
+ 
+.carousel-3D-swiper .swiper-slide:not(.swiper-slide-active) .article-overlay {
+ 
+  background: linear-gradient(to bottom, rgba(12, 49, 54, 1) 0%, rgb(0 50 118 / 18%) 45%, rgba(12, 35, 64, 0) 100%)
+}
 .play-button {
   position: absolute;
   z-index: 2;
-  width: 65px;
+  width: 59px;
   height: auto;
   cursor: pointer;
   transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -113,22 +145,16 @@
   filter: drop-shadow(0px 4px 10px rgba(0, 0, 0, 0.3));
 }
 
-.carousel-3D-swiper .swiper-slide-active .play-button {
-  width: 85px;
-}
 
 .carousel-3D-swiper .swiper-slide:not(.swiper-slide-active) .play-button {
   width: 50px;
   opacity: 0.8;
 }
 
-.play-button:hover {
-  transform: scale(1.1);
-}
-
+ 
 .slide-title {
   position: absolute;
-  bottom: 20px;
+  bottom: 26px;
   left: 5%;
   right: 5%;
   z-index: 2;
@@ -141,12 +167,56 @@
   font-size: 1.1rem;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
 }
-
+ 
+h4.slide-title.slide-title-fr-article {
+  top: 23px;
+}
+ 
 .carousel-3D-swiper .swiper-slide-active .slide-title {
-  font-size: 1.4rem;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.012em;
+  opacity: 1;
+}
+ 
+.carousel-3D-swiper .swiper-slide-prev .slide-title,
+.carousel-3D-swiper .swiper-slide-next .slide-title {
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: 0.012em;
+  opacity: 0.8;
+}
+ 
+.carousel-3D-swiper .swiper-slide:not(.swiper-slide-active):not(.swiper-slide-prev):not(.swiper-slide-next) .slide-title {
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: 0.012em;
+  opacity: 0.6;
 }
 
-.carousel-3D-swiper .swiper-slide:not(.swiper-slide-active) .slide-title {
-  font-size: 0.9rem;
-  opacity: 0.7;
+ 
+.article-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom,
+      rgba(12, 49, 54, 1) 0%,
+      rgba(0, 50, 118, 0.55) 45%,
+      rgba(12, 35, 64, 0) 100%);
+  z-index: 1;
+  transition: background 0.3s ease;
+}
+ 
+.article-overlay::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 35%;
+  background: linear-gradient(180deg, rgba(23, 23, 23, 0.5) 0%, rgba(102, 102, 102, 0.2) 54%);
+ 
 }
